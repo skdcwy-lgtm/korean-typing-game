@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한글 타자 연습</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+
+<style>
+:root {
+  --bg: #F4EDDC;
+  --surface: #FBF6E9;
+  --surface-elevated: #FFFFFF;
+  --text-primary: #1F1B16;
+  --text-secondary: #6B5F4A;
+  --text-tertiary: #B0A084;
+  --border: #D9CDB8;
+  --border-strong: #B8A88A;
+  --success: #2D5A2E;
+  --error: #8B2C2C;
+  --error-bg: #F3D9D9;
+  --accent: #1F1B16;
+  --composing-bg: #FFF6D1;
+
+  --font-serif: 'Noto Serif KR', serif;
+  --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Pretendard', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 3rem 1rem 4rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app { width: 100%; max-width: 720px; }
+.screen { animation: fadeIn 0.3s ease; }
+.screen.hidden { display: none; }
+.hidden { display: none !important; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.header { text-align: center; margin-bottom: 2.25rem; }
+.brand {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.3rem;
+}
+.brand .underline {
+  display: inline-block;
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 1px;
+}
+.subtitle {
+  font-size: 12px;
+  color: var(--text-secondary);
+  letter-spacing: 0.1em;
+  font-family: var(--font-mono);
+}
+
+.section { margin-bottom: 1.75rem; }
+.section-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.actions { display: flex; gap: 0.75rem; justify-content: center; margin-top: 2rem; }
+
+.btn-primary, .btn-secondary {
+  display: inline-block;
+  padding: 11px 26px;
+  border-radius: 4px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.1s, background 0.15s, opacity 0.15s;
+  letter-spacing: 0.02em;
+  border: none;
+}
+.btn-primary { background: var(--accent); color: var(--surface); }
+.btn-primary:hover:not(:disabled) { transform: translateY(-1px); }
+.btn-primary:disabled { opacity: 0.35; cursor: not-allowed; }
+.btn-secondary { background: transparent; color: var(--text-primary); border: 1px solid var(--border-strong); }
+.btn-secondary:hover { background: var(--surface); }
+.btn-sm { padding: 8px 16px; font-size: 13px; }
+
+/* ===== Data source card ===== */
+.ds-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-bottom: 1.75rem;
+  overflow: hidden;
+}
+.ds-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 1.1rem;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.ds-summary::-webkit-details-marker { display: none; }
+.ds-summary::after {
+  content: '＋';
+  font-family: var(--font-mono);
+  color: var(--text-tertiary);
+  font-size: 16px;
+}
+.ds-card[open] .ds-summary::after { content: '－'; }
+.ds-title { font-size: 13px; font-weight: 500; letter-spacing: 0.06em; }
+.ds-status {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  margin-right: 0.5rem;
+  margin-left: auto;
+}
+.ds-body { padding: 0 1.1rem 1.1rem; }
+
+.ds-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1rem;
+}
+.ds-tab {
+  background: transparent;
+  border: none;
+  padding: 0.6rem 0.9rem;
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.ds-tab.active {
+  color: var(--text-primary);
+  border-bottom-color: var(--accent);
+}
+
+.ds-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+.text-input {
+  flex: 1;
+  padding: 9px 12px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-primary);
+}
+.text-input:focus { outline: none; border-color: var(--accent); }
+
+.ds-help {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-top: 0.4rem;
+}
+.ds-help code {
+  background: var(--surface-elevated);
+  padding: 1px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  font-size: 11px;
+  font-family: var(--font-mono);
+}
+.ds-status-line {
+  font-size: 12px;
+  font-family: var(--font-mono);
+  margin-top: 0.5rem;
+  min-height: 18px;
+  word-break: keep-all;
+}
+.ds-status-line.success { color: var(--success); }
+.ds-status-line.error { color: var(--error); }
+
+.manual-textarea {
+  width: 100%;
+  min-height: 180px;
+  padding: 0.85rem 1rem;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-primary);
+  resize: vertical;
+  margin-bottom: 0.65rem;
+}
+.manual-textarea:focus { outline: none; border-color: var(--accent); }
+
+/* ===== Topic grid ===== */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.65rem;
+}
+.topic-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.1rem 0.85rem;
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.15s, background 0.15s, box-shadow 0.15s;
+  text-align: center;
+}
+.topic-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+.topic-card.selected {
+  border-color: var(--accent);
+  background: var(--surface-elevated);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.topic-name {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 0.35rem;
+  word-break: keep-all;
+  line-height: 1.4;
+}
+.topic-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.05em;
+}
+.empty-topics {
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 4px;
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: 13px;
+  font-family: var(--font-mono);
+  grid-column: 1 / -1;
+}
+
+.file-warning {
+  background: var(--composing-bg);
+  border: 1px solid #E5C97A;
+  border-radius: 4px;
+  padding: 0.7rem 0.9rem;
+  font-size: 12px;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  line-height: 1.7;
+}
+.file-warning code {
+  background: var(--surface-elevated);
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border: 1px solid var(--border);
+}
+
+/* ===== Order radio ===== */
+.radio-group {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.radio-group input { display: none; }
+.radio-group label {
+  padding: 8px 18px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  border-right: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.radio-group label:last-of-type { border-right: none; }
+.radio-group input:checked + label {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+/* ===== Game screen ===== */
+.session-bar {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.session-bar .topic-name-inline { color: var(--text-primary); font-weight: 500; }
+.session-bar .progress-inline {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.05em;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-bottom: 1.75rem;
+  overflow: hidden;
+}
+.stat { background: var(--surface); padding: 0.85rem 1rem; text-align: center; }
+.stat-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+.stat-unit { font-size: 12px; color: var(--text-tertiary); margin-left: 4px; font-weight: 400; }
+
+.sentence-display {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.4rem 1.6rem;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  line-height: 1.8;
+  margin-bottom: 1.25rem;
+  letter-spacing: 0.01em;
+  word-break: keep-all;
+  min-height: 88px;
+}
+.sentence-display .char { transition: color 0.08s, background 0.08s; }
+.sentence-display .char.pending { color: var(--text-tertiary); }
+.sentence-display .char.done { color: var(--text-primary); }
+.sentence-display .char.wrong { color: var(--error); background: var(--error-bg); border-radius: 2px; }
+.sentence-display .char.current {
+  background: var(--accent);
+  color: var(--surface);
+  border-radius: 2px;
+  padding: 0 1px;
+  animation: pulse 1.4s infinite;
+}
+.sentence-display .char.composing {
+  color: var(--text-primary);
+  background: var(--composing-bg);
+  border-bottom: 2px solid var(--accent);
+  border-radius: 2px;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+.real-input {
+  width: 100%;
+  padding: 1.4rem 1.6rem;
+  background: var(--surface-elevated);
+  border: 1.5px solid var(--accent);
+  border-radius: 4px;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  line-height: 1.8;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  resize: none;
+  overflow: hidden;
+  word-break: keep-all;
+}
+.real-input:focus { outline: none; }
+
+.game-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+}
+.game-footer .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin: 0 4px 0 2px; vertical-align: 1px; }
+.game-footer .dot.ok { background: var(--success); }
+.game-footer .dot.err { background: var(--error); }
+.quit-link {
+  background: none;
+  border: none;
+  color: var(--text-tertiary);
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.quit-link:hover { color: var(--text-secondary); }
+
+/* ===== Summary ===== */
+.result-headline {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 0.4rem;
+}
+.result-subline {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 2.25rem;
+  font-style: italic;
+  word-break: keep-all;
+  font-family: var(--font-serif);
+}
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+.metric-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.4rem 1rem;
+  text-align: center;
+}
+.metric-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.85rem;
+}
+.metric-value {
+  font-family: var(--font-mono);
+  font-size: 40px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  line-height: 1;
+}
+.metric-unit { font-family: var(--font-mono); font-size: 13px; color: var(--text-tertiary); margin-left: 4px; }
+
+.chart-section { margin-bottom: 1.5rem; }
+.chart-title {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.65rem;
+}
+.chart-container {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.1rem;
+  height: 180px;
+}
+.chart-container svg { width: 100%; height: 100%; display: block; }
+
+.summary-list {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.5rem;
+  max-height: 320px;
+  overflow-y: auto;
+}
+.sentence-row {
+  display: grid;
+  grid-template-columns: 28px 1fr 70px 60px;
+  gap: 0.75rem;
+  padding: 0.7rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+}
+.sentence-row:last-child { border-bottom: none; }
+.sentence-row .idx { color: var(--text-tertiary); font-family: var(--font-mono); font-size: 12px; }
+.sentence-row .text {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sentence-row .metric {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-align: right;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 520px) {
+  body { padding: 1.5rem 0.85rem 3rem; }
+  .stat-value { font-size: 22px; }
+  .metric-value { font-size: 28px; }
+  .sentence-display, .real-input { font-size: 19px; padding: 1.1rem 1.2rem; }
+  .brand { font-size: 25px; }
+  .metric-card { padding: 1rem 0.5rem; }
+  .topic-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="header">
+    <h1 class="brand"><span class="underline">한글 타자</span> 연습</h1>
+    <p class="subtitle">SENTENCE-DRIVEN TYPING PRACTICE</p>
+  </header>
+
+  <!-- ========== Setup ========== -->
+  <section id="setup-screen" class="screen">
+
+    <details class="ds-card">
+      <summary class="ds-summary">
+        <span class="ds-title">데이터 소스</span>
+        <span class="ds-status" id="ds-status">기본 문장</span>
+      </summary>
+      <div class="ds-body">
+        <div class="ds-tabs">
+          <button class="ds-tab active" data-tab="sheets">Google Sheets</button>
+          <button class="ds-tab" data-tab="manual">직접 입력</button>
+        </div>
+
+        <div class="ds-panel" id="panel-sheets">
+          <div class="ds-row">
+            <input type="text" id="sheet-url" class="text-input" placeholder="Google Sheets 공유 URL을 붙여넣으세요" autocomplete="off">
+            <button id="load-sheet-btn" class="btn-primary btn-sm">불러오기</button>
+          </div>
+          <div class="ds-help">
+            <strong>방법 ①</strong> (권장 · 가장 안정적) 시트에서 <strong>파일 → 공유 → 웹에 게시</strong> → 형식을 <code>쉼표로 구분된 값(.csv)</code>으로 선택 → 게시 → 발행되는 링크 복사<br>
+            <strong>방법 ②</strong> 시트 우측 상단 <strong>공유</strong> → 일반 액세스를 <strong>"링크가 있는 모든 사용자"(뷰어)</strong>로 변경 → 일반 URL 복사<br>
+            형식: <code>A열 = 주제</code>, <code>B열 = 문장</code> (첫 행이 헤더면 자동 감지)
+          </div>
+          <div id="sheet-status" class="ds-status-line"></div>
+        </div>
+
+        <div class="ds-panel hidden" id="panel-manual">
+          <textarea id="manual-input" class="manual-textarea" placeholder="[주제 이름]
+첫 번째 문장
+두 번째 문장
+
+[다른 주제]
+세 번째 문장
+네 번째 문장"></textarea>
+          <button id="load-manual-btn" class="btn-secondary btn-sm">적용</button>
+        </div>
+      </div>
+    </details>
+
+    <div class="section">
+      <label class="section-label">주제 선택</label>
+      <div class="topic-grid" id="topic-grid"></div>
+    </div>
+
+    <div class="section">
+      <label class="section-label">출제 순서</label>
+      <div class="radio-group">
+        <input type="radio" name="order" id="order-seq" value="sequential" checked>
+        <label for="order-seq">순차</label>
+        <input type="radio" name="order" id="order-rand" value="random">
+        <label for="order-rand">랜덤</label>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="start-btn" class="btn-primary" disabled>연습 시작</button>
+    </div>
+  </section>
+
+  <!-- ========== Game ========== -->
+  <section id="game-screen" class="screen hidden">
+    <div class="session-bar">
+      <span class="topic-name-inline" id="session-topic"></span>
+      <span class="progress-inline" id="session-progress"></span>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-label">현재 타수</div>
+        <div class="stat-value" id="stat-kpm">0<span class="stat-unit">KPM</span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">정확도</div>
+        <div class="stat-value" id="stat-acc">100<span class="stat-unit">%</span></div>
+      </div>
+    </div>
+
+    <label class="section-label">원본 문장</label>
+    <div id="sentence-display" class="sentence-display"></div>
+
+    <label class="section-label">입력</label>
+    <textarea id="real-input" class="real-input" rows="2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+
+    <div class="game-footer">
+      <span><span class="dot ok"></span>맞은 글자 &nbsp;&nbsp;<span class="dot err"></span>틀린 글자</span>
+      <span><button class="quit-link" id="quit-btn">중단</button> &nbsp;·&nbsp; ENTER ↵ 다음 문장</span>
+    </div>
+  </section>
+
+  <!-- ========== Summary (per-topic) ========== -->
+  <section id="summary-screen" class="screen hidden">
+    <h2 class="result-headline" id="summary-headline">완료</h2>
+    <p class="result-subline" id="summary-info"></p>
+
+    <div class="metric-grid">
+      <div class="metric-card">
+        <div class="metric-label">평균 타수</div>
+        <div><span class="metric-value" id="summary-kpm">0</span><span class="metric-unit">KPM</span></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">정확도</div>
+        <div><span class="metric-value" id="summary-acc">0</span><span class="metric-unit">%</span></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">총 시간</div>
+        <div><span class="metric-value" id="summary-time">0</span><span class="metric-unit">초</span></div>
+      </div>
+    </div>
+
+    <div class="chart-section">
+      <div class="chart-title">시간별 타수 추이</div>
+      <div class="chart-container">
+        <svg id="summary-chart" viewBox="0 0 600 160" preserveAspectRatio="none"></svg>
+      </div>
+    </div>
+
+    <div class="chart-section">
+      <div class="chart-title">문장별 결과</div>
+      <div class="summary-list" id="summary-list"></div>
+    </div>
+
+    <div class="actions">
+      <button id="restart-btn" class="btn-secondary">주제 다시 선택</button>
+      <button id="again-btn" class="btn-primary">한 번 더</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+// ===== Korean keystroke calculator (두벌식 standard) =====
+const HANGUL_BASE = 0xAC00, HANGUL_END = 0xD7A3;
+const MEDIAL_COUNT = 21, FINAL_COUNT = 28;
+const INITIAL_STROKES = [1,2,1,1,2,1,1,1,2,1,2,1,1,2,1,1,1,1,1];
+const MEDIAL_STROKES  = [1,1,1,1,1,1,1,1,1,2,2,2,1,1,2,2,2,1,1,2,1];
+const FINAL_STROKES   = [0,1,2,2,1,2,2,1,1,2,2,2,2,2,2,2,1,1,2,1,2,1,1,1,1,1,1,1];
+
+function getKeystrokes(ch) {
+  const code = ch.codePointAt(0);
+  if (code >= HANGUL_BASE && code <= HANGUL_END) {
+    const o = code - HANGUL_BASE;
+    const i = Math.floor(o / (MEDIAL_COUNT * FINAL_COUNT));
+    const m = Math.floor((o % (MEDIAL_COUNT * FINAL_COUNT)) / FINAL_COUNT);
+    const f = o % FINAL_COUNT;
+    return INITIAL_STROKES[i] + MEDIAL_STROKES[m] + FINAL_STROKES[f];
+  }
+  return 1;
+}
+function countKeystrokes(str) { let t = 0; for (const ch of str) t += getKeystrokes(ch); return t; }
+
+// ===== Default topics =====
+const DEFAULT_TOPICS = {
+  "한글의 아름다움": [
+    "한글은 1443년 세종대왕이 창제한 우리나라의 고유 문자입니다.",
+    "가는 말이 고와야 오는 말이 곱다.",
+    "바람이 분다, 살아야겠다."
+  ],
+  "명언": [
+    "시간은 금이다. 한 번 가면 다시 오지 않는다.",
+    "천 리 길도 한 걸음부터 시작된다.",
+    "꿈을 꾸는 사람만이 그 꿈을 이룰 수 있다."
+  ],
+  "일상": [
+    "매일 조금씩 연습하면 실력이 늘어난다.",
+    "책을 많이 읽으면 마음의 양식이 풍부해진다.",
+    "오늘 하루도 수고했어, 푹 쉬어."
+  ]
+};
+
+// ===== State =====
+const state = {
+  topics: {},
+  selectedTopic: null,
+  sentences: [],
+  order: [],
+  currentIdx: 0,
+  target: '',
+  sessionStartTime: null,
+  totalKeystrokes: 0,
+  correctKeystrokes: 0,
+  snapshots: [],
+  snapshotTimer: null,
+  perSentence: [],
+  sentKeystrokes: 0,
+  sentCorrectKs: 0,
+  sentStartTime: null,
+  isComposing: false
+};
+let lastInputValue = '';
+
+// ===== LocalStorage =====
+const LS_TOPICS = 'kr_typing_topics_v3';
+const LS_SHEET_URL = 'kr_typing_sheet_url_v1';
+const LS_MANUAL = 'kr_typing_manual_v1';
+const LS_SOURCE = 'kr_typing_source_v1';
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch(e) {} }
+function lsGet(k) { try { return localStorage.getItem(k); } catch(e) { return null; } }
+
+// ===== Helpers =====
+function $(id) { return document.getElementById(id); }
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+  $(id).classList.remove('hidden');
+}
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ===== CSV parser =====
+function parseCSV(text) {
+  const rows = [];
+  let row = [], field = '', inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i], nx = text[i+1];
+    if (inQ) {
+      if (ch === '"' && nx === '"') { field += '"'; i++; }
+      else if (ch === '"') inQ = false;
+      else field += ch;
+    } else {
+      if (ch === '"') inQ = true;
+      else if (ch === ',') { row.push(field); field = ''; }
+      else if (ch === '\r') {
+        row.push(field); rows.push(row); row = []; field = '';
+        if (nx === '\n') i++;
+      } else if (ch === '\n') {
+        row.push(field); rows.push(row); row = []; field = '';
+      } else field += ch;
+    }
+  }
+  if (field !== '' || row.length > 0) { row.push(field); rows.push(row); }
+  return rows;
+}
+
+function rowsToTopics(rows) {
+  const cleaned = rows.filter(r => r.some(c => c && c.trim()));
+  if (cleaned.length === 0) return {};
+  const headerWords = ['주제','카테고리','분류','topic','category','문장','sentence'];
+  const firstCellA = (cleaned[0][0] || '').trim().toLowerCase();
+  const firstCellB = (cleaned[0][1] || '').trim().toLowerCase();
+  let start = 0;
+  if (headerWords.includes(firstCellA) || headerWords.includes(firstCellB)) start = 1;
+
+  const topics = {};
+  for (let i = start; i < cleaned.length; i++) {
+    const topic = (cleaned[i][0] || '').trim() || '기타';
+    const sentence = (cleaned[i][1] || '').trim();
+    if (!sentence) continue;
+    if (!topics[topic]) topics[topic] = [];
+    topics[topic].push(sentence);
+  }
+  return topics;
+}
+
+function parseManualBlocks(text) {
+  const topics = {};
+  let current = null;
+  for (const line of text.split('\n')) {
+    const t = line.trim();
+    if (!t) continue;
+    const m = t.match(/^\[(.+)\]$/);
+    if (m) {
+      current = m[1].trim();
+      if (!topics[current]) topics[current] = [];
+    } else {
+      if (!current) current = '기타';
+      if (!topics[current]) topics[current] = [];
+      topics[current].push(t);
+    }
+  }
+  // remove topics that ended up empty
+  for (const k of Object.keys(topics)) if (topics[k].length === 0) delete topics[k];
+  return topics;
+}
+
+// ===== Data source actions =====
+function buildSheetFetchUrls(urlOrId) {
+  const t = urlOrId.trim();
+
+  // Publish-to-web URL: normalize to ?output=csv (works for /pub, /pubhtml, with various query strings)
+  const pubMatch = t.match(/^(https?:\/\/docs\.google\.com\/spreadsheets\/d\/e\/[^/]+\/pub)/);
+  if (pubMatch) {
+    const basePub = pubMatch[1]; // strips /pubhtml, ?widget=..., etc.
+    let extra = '';
+    const gm = t.match(/[?&]gid=(\d+)/);
+    if (gm) extra = `&gid=${gm[1]}&single=true`;
+    return [`${basePub}?output=csv${extra}`];
+  }
+
+  // Standard sheet URL: extract ID, use gviz CSV endpoint
+  let sheetId = t;
+  const m = t.match(/\/d\/([a-zA-Z0-9_-]+)/);
+  if (m) sheetId = m[1];
+  let gid = '0';
+  const gm = t.match(/[#&?]gid=(\d+)/);
+  if (gm) gid = gm[1];
+  return [`https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&gid=${gid}`];
+}
+
+async function loadFromSheet(urlOrId) {
+  const status = $('sheet-status');
+  status.textContent = '불러오는 중...';
+  status.className = 'ds-status-line';
+
+  const fetchUrls = buildSheetFetchUrls(urlOrId);
+  let lastErr = null;
+
+  for (const url of fetchUrls) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) { lastErr = `서버 응답 ${res.status}`; continue; }
+      const csv = await res.text();
+      if (csv.trim().startsWith('<')) { lastErr = '시트가 공개 상태가 아닙니다'; continue; }
+      const rows = parseCSV(csv);
+      const topics = rowsToTopics(rows);
+      if (Object.keys(topics).length === 0) { lastErr = '데이터가 비어있습니다'; continue; }
+
+      state.topics = topics;
+      state.selectedTopic = null;
+      lsSet(LS_TOPICS, JSON.stringify(topics));
+      lsSet(LS_SHEET_URL, urlOrId);
+      const sourceLabel = `구글 시트 · ${Object.keys(topics).length}개 주제`;
+      lsSet(LS_SOURCE, sourceLabel);
+      $('ds-status').textContent = sourceLabel;
+      renderTopics();
+      const totalSent = Object.values(topics).reduce((s, a) => s + a.length, 0);
+      status.textContent = `✓ ${Object.keys(topics).length}개 주제, ${totalSent}개 문장`;
+      status.className = 'ds-status-line success';
+      return;
+    } catch(e) {
+      lastErr = (e.message === 'Failed to fetch')
+        ? (window.location.protocol === 'file:'
+            ? 'file:// 환경에서는 시트 불러오기가 차단됩니다 (아래 안내 참조)'
+            : 'CORS 또는 네트워크 차단')
+        : e.message;
+    }
+  }
+
+  if (window.location.protocol === 'file:') {
+    status.innerHTML = `실패: ${lastErr}<br>→ 임시 해결: <strong>"직접 입력" 탭</strong>에 데이터를 붙여넣으세요. <br>→ 또는 로컬 서버로 실행: 터미널에서 <code>python3 -m http.server 8000</code> 후 <code>localhost:8000</code>으로 접속.`;
+  } else {
+    status.innerHTML = `실패: ${lastErr}.<br>→ 시트의 <strong>파일 → 공유 → 웹에 게시</strong>에서 CSV로 게시한 URL을 사용해보세요.`;
+  }
+  status.className = 'ds-status-line error';
+}
+
+function loadFromManual(text) {
+  const topics = parseManualBlocks(text);
+  if (Object.keys(topics).length === 0) {
+    alert('데이터를 파싱할 수 없습니다. [주제] 헤더 다음에 문장을 입력하세요.');
+    return;
+  }
+  state.topics = topics;
+  state.selectedTopic = null;
+  lsSet(LS_TOPICS, JSON.stringify(topics));
+  lsSet(LS_MANUAL, text);
+  const sourceLabel = `직접 입력 · ${Object.keys(topics).length}개 주제`;
+  lsSet(LS_SOURCE, sourceLabel);
+  $('ds-status').textContent = sourceLabel;
+  renderTopics();
+}
+
+// Tabs
+document.querySelectorAll('.ds-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.ds-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const target = tab.dataset.tab;
+    $('panel-sheets').classList.toggle('hidden', target !== 'sheets');
+    $('panel-manual').classList.toggle('hidden', target !== 'manual');
+  });
+});
+
+$('load-sheet-btn').addEventListener('click', () => {
+  const url = $('sheet-url').value.trim();
+  if (!url) { $('sheet-url').focus(); return; }
+  loadFromSheet(url);
+});
+$('sheet-url').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); $('load-sheet-btn').click(); }
+});
+$('load-manual-btn').addEventListener('click', () => loadFromManual($('manual-input').value));
+
+// ===== Topics =====
+function renderTopics() {
+  const grid = $('topic-grid');
+  const names = Object.keys(state.topics);
+  if (names.length === 0) {
+    grid.innerHTML = `<div class="empty-topics">데이터 소스에서 주제를 불러오세요</div>`;
+    $('start-btn').disabled = true;
+    return;
+  }
+  grid.innerHTML = names.map(name => `
+    <div class="topic-card" data-topic="${escapeHtml(name)}">
+      <div class="topic-name">${escapeHtml(name)}</div>
+      <div class="topic-count">${state.topics[name].length} 문장</div>
+    </div>
+  `).join('');
+  grid.querySelectorAll('.topic-card').forEach(card => {
+    card.addEventListener('click', () => {
+      grid.querySelectorAll('.topic-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      state.selectedTopic = card.dataset.topic;
+      $('start-btn').disabled = false;
+    });
+  });
+  // Re-select previously selected
+  if (state.selectedTopic && state.topics[state.selectedTopic]) {
+    const sel = grid.querySelector(`.topic-card[data-topic="${CSS.escape(state.selectedTopic)}"]`);
+    if (sel) { sel.classList.add('selected'); $('start-btn').disabled = false; }
+  } else {
+    $('start-btn').disabled = true;
+  }
+}
+
+// ===== Init =====
+function init() {
+  // file:// 환경 사전 경고
+  if (window.location.protocol === 'file:') {
+    const banner = document.createElement('div');
+    banner.className = 'file-warning';
+    banner.innerHTML = `⚠ <code>file://</code>로 열린 상태입니다. 브라우저 보안 정책상 구글 시트 불러오기가 차단될 수 있어요.<br>해결: <strong>"직접 입력" 탭</strong>으로 데이터 붙여넣기 / 또는 로컬 서버 실행 (<code>python3 -m http.server</code>).`;
+    document.querySelector('.ds-body').prepend(banner);
+    document.querySelector('.ds-card').open = true;
+  }
+
+  const saved = lsGet(LS_TOPICS);
+  if (saved) {
+    try {
+      const p = JSON.parse(saved);
+      if (p && Object.keys(p).length > 0) {
+        state.topics = p;
+        $('ds-status').textContent = lsGet(LS_SOURCE) || `저장됨 · ${Object.keys(p).length}개 주제`;
+      }
+    } catch(e) {}
+  }
+  if (Object.keys(state.topics).length === 0) {
+    state.topics = DEFAULT_TOPICS;
+    $('ds-status').textContent = `기본 문장 · ${Object.keys(DEFAULT_TOPICS).length}개 주제`;
+  }
+  const su = lsGet(LS_SHEET_URL); if (su) $('sheet-url').value = su;
+  const mu = lsGet(LS_MANUAL); if (mu) $('manual-input').value = mu;
+  renderTopics();
+}
+init();
+
+// ===== Session =====
+$('start-btn').addEventListener('click', () => {
+  if (!state.selectedTopic) return;
+  startSession();
+});
+
+function startSession() {
+  state.sentences = state.topics[state.selectedTopic].slice();
+  state.order = state.sentences.map((_, i) => i);
+  if (document.querySelector('input[name="order"]:checked').value === 'random') {
+    for (let i = state.order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
+    }
+  }
+  state.currentIdx = 0;
+  state.perSentence = [];
+  state.sessionStartTime = null;
+  state.totalKeystrokes = 0;
+  state.correctKeystrokes = 0;
+  state.snapshots = [];
+  if (state.snapshotTimer) { clearInterval(state.snapshotTimer); state.snapshotTimer = null; }
+  $('session-topic').textContent = state.selectedTopic;
+  startSentence();
+}
+
+const sentenceDisplay = $('sentence-display');
+const realInput = $('real-input');
+
+function startSentence() {
+  state.target = state.sentences[state.order[state.currentIdx]];
+  state.isComposing = false;
+  state.sentKeystrokes = 0;
+  state.sentCorrectKs = 0;
+  state.sentStartTime = null;
+  lastInputValue = '';
+
+  realInput.value = '';
+  realInput.style.height = 'auto';
+  renderSentenceDisplay('');
+  $('session-progress').textContent = `${state.currentIdx + 1} / ${state.order.length}`;
+
+  if (state.sessionStartTime === null) {
+    $('stat-kpm').innerHTML = `0<span class="stat-unit">KPM</span>`;
+    $('stat-acc').innerHTML = `100<span class="stat-unit">%</span>`;
+  } else {
+    updateLiveStats();
+  }
+  showScreen('game-screen');
+  setTimeout(() => realInput.focus(), 60);
+}
+
+// ===== Rendering =====
+function renderSentenceDisplay(typed) {
+  const target = state.target;
+  const evalLen = state.isComposing && typed.length > 0 ? typed.length - 1 : typed.length;
+  const composingChar = state.isComposing && typed.length > 0 ? typed[typed.length - 1] : null;
+
+  let html = '';
+  for (let i = 0; i < target.length; i++) {
+    const ch = target[i];
+    const escaped = ch === ' ' ? '·' : escapeHtml(ch);
+    const sp = (ch === ' ') ? ' style="opacity:.35"' : '';
+    if (i < evalLen) {
+      const ok = typed[i] === target[i];
+      html += `<span class="char ${ok ? 'done' : 'wrong'}"${sp}>${escaped}</span>`;
+    } else if (i === evalLen) {
+      const cls = composingChar ? 'composing' : 'current';
+      html += `<span class="char ${cls}"${sp}>${escaped}</span>`;
+    } else {
+      html += `<span class="char pending"${sp}>${escaped}</span>`;
+    }
+  }
+  if (typed.length > target.length) {
+    html += `<span class="char wrong">${escapeHtml(typed.slice(target.length))}</span>`;
+  }
+  sentenceDisplay.innerHTML = html;
+}
+
+function autoResize() {
+  realInput.style.height = 'auto';
+  realInput.style.height = realInput.scrollHeight + 'px';
+}
+
+// ===== Input handling =====
+function countDiff(newValue) {
+  const diff = newValue.length - lastInputValue.length;
+  let added = 0;
+  if (diff < 0) added = Math.abs(diff);
+  else if (diff > 0) added = countKeystrokes(newValue.slice(lastInputValue.length));
+  state.sentKeystrokes += added;
+  state.totalKeystrokes += added;
+  lastInputValue = newValue;
+}
+
+function recalcCorrect(value) {
+  let correctKs = 0;
+  for (let i = 0; i < Math.min(value.length, state.target.length); i++) {
+    if (value[i] === state.target[i]) correctKs += getKeystrokes(value[i]);
+  }
+  const prevSent = state.correctKeystrokes - state.sentCorrectKs;
+  state.sentCorrectKs = correctKs;
+  state.correctKeystrokes = prevSent + correctKs;
+}
+
+function updateLiveStats() {
+  let kpm = 0;
+  if (state.sessionStartTime) {
+    const mins = (Date.now() - state.sessionStartTime) / 60000;
+    if (mins > 0) kpm = Math.round(state.correctKeystrokes / mins);
+  }
+  let acc = 100;
+  if (state.totalKeystrokes > 0) acc = Math.round((state.correctKeystrokes / state.totalKeystrokes) * 100);
+  $('stat-kpm').innerHTML = `${kpm}<span class="stat-unit">KPM</span>`;
+  $('stat-acc').innerHTML = `${Math.min(100, Math.max(0, acc))}<span class="stat-unit">%</span>`;
+}
+
+function handleInputChange(value) {
+  const now = Date.now();
+  if (state.sessionStartTime === null && (value.length > 0 || state.isComposing)) {
+    state.sessionStartTime = now;
+    state.sentStartTime = now;
+    startSnapshotTimer();
+  } else if (state.sentStartTime === null && (value.length > 0 || state.isComposing)) {
+    state.sentStartTime = now;
+  }
+  if (!state.isComposing) countDiff(value);
+  recalcCorrect(value);
+  renderSentenceDisplay(value);
+  autoResize();
+  updateLiveStats();
+}
+
+realInput.addEventListener('input', () => handleInputChange(realInput.value));
+realInput.addEventListener('compositionstart', () => { state.isComposing = true; });
+realInput.addEventListener('compositionend', () => {
+  state.isComposing = false;
+  handleInputChange(realInput.value);
+});
+realInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !state.isComposing && !e.shiftKey) {
+    e.preventDefault();
+    advanceSentence();
+  }
+});
+
+function startSnapshotTimer() {
+  state.snapshotTimer = setInterval(() => {
+    if (!state.sessionStartTime) return;
+    const elapsed = (Date.now() - state.sessionStartTime) / 1000;
+    const mins = elapsed / 60;
+    const kpm = mins > 0 ? Math.round(state.correctKeystrokes / mins) : 0;
+    state.snapshots.push({ t: elapsed, kpm });
+  }, 400);
+}
+
+function advanceSentence() {
+  const sentElapsed = state.sentStartTime ? (Date.now() - state.sentStartTime) / 1000 : 0;
+  state.perSentence.push({
+    sentence: state.target,
+    timeSec: sentElapsed,
+    keystrokes: state.sentKeystrokes,
+    correctKs: state.sentCorrectKs
+  });
+  if (state.currentIdx >= state.order.length - 1) finishSession();
+  else { state.currentIdx++; startSentence(); }
+}
+
+$('quit-btn').addEventListener('click', () => {
+  if (confirm('연습을 중단하고 처음 화면으로 돌아가시겠습니까?')) {
+    if (state.snapshotTimer) { clearInterval(state.snapshotTimer); state.snapshotTimer = null; }
+    showScreen('setup-screen');
+  }
+});
+
+// ===== Summary =====
+function finishSession() {
+  if (state.snapshotTimer) { clearInterval(state.snapshotTimer); state.snapshotTimer = null; }
+  const elapsedMs = state.sessionStartTime ? Date.now() - state.sessionStartTime : 0;
+  const elapsedSec = elapsedMs / 1000;
+  const mins = elapsedMs / 60000;
+  const avgKpm = mins > 0 ? Math.round(state.correctKeystrokes / mins) : 0;
+  const avgAcc = state.totalKeystrokes > 0 ? Math.round((state.correctKeystrokes / state.totalKeystrokes) * 100) : 100;
+  if (elapsedSec > 0) state.snapshots.push({ t: elapsedSec, kpm: avgKpm });
+
+  $('summary-headline').textContent = state.selectedTopic;
+  $('summary-info').textContent = `${state.perSentence.length}개 문장 완료`;
+  $('summary-kpm').textContent = avgKpm;
+  $('summary-acc').textContent = Math.min(100, Math.max(0, avgAcc));
+  $('summary-time').textContent = elapsedSec.toFixed(1);
+
+  renderChart('summary-chart', state.snapshots);
+
+  $('summary-list').innerHTML = state.perSentence.map((r, i) => {
+    const sentKpm = r.timeSec > 0 ? Math.round(r.correctKs / (r.timeSec / 60)) : 0;
+    const sentAcc = r.keystrokes > 0 ? Math.round((r.correctKs / r.keystrokes) * 100) : 100;
+    return `
+      <div class="sentence-row">
+        <span class="idx">${(i+1).toString().padStart(2,'0')}</span>
+        <span class="text" title="${escapeHtml(r.sentence)}">${escapeHtml(r.sentence)}</span>
+        <span class="metric">${sentKpm} KPM</span>
+        <span class="metric">${Math.min(100, sentAcc)}%</span>
+      </div>`;
+  }).join('');
+
+  showScreen('summary-screen');
+}
+
+$('restart-btn').addEventListener('click', () => showScreen('setup-screen'));
+$('again-btn').addEventListener('click', () => startSession());
+
+// ===== Chart =====
+function renderChart(svgId, snapshots) {
+  const svg = $(svgId);
+  const W = 600, H = 160, PADL = 36, PADR = 12, PADT = 12, PADB = 22;
+  svg.innerHTML = '';
+  if (!snapshots || snapshots.length < 2) {
+    svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#B0A084" font-size="12" font-family="JetBrains Mono">DATA TOO SHORT</text>`;
+    return;
+  }
+  const maxKpm = Math.max(100, ...snapshots.map(s => s.kpm));
+  const maxT = snapshots[snapshots.length - 1].t;
+  const xS = t => PADL + (t / maxT) * (W - PADL - PADR);
+  const yS = k => PADT + (1 - k / maxKpm) * (H - PADT - PADB);
+
+  let out = '';
+  for (let i = 0; i <= 3; i++) {
+    const y = PADT + (i * (H - PADT - PADB) / 3);
+    const v = Math.round(maxKpm * (1 - i/3));
+    out += `<line x1="${PADL}" y1="${y}" x2="${W - PADR}" y2="${y}" stroke="#D9CDB8" stroke-width="0.5"/>`;
+    out += `<text x="${PADL - 6}" y="${y + 4}" text-anchor="end" fill="#B0A084" font-size="11" font-family="JetBrains Mono">${v}</text>`;
+  }
+  let area = `M ${xS(snapshots[0].t)} ${yS(0)}`;
+  for (const s of snapshots) area += ` L ${xS(s.t)} ${yS(s.kpm)}`;
+  area += ` L ${xS(maxT)} ${yS(0)} Z`;
+  out += `<path d="${area}" fill="#1F1B16" opacity="0.07"/>`;
+  let line = `M ${xS(snapshots[0].t)} ${yS(snapshots[0].kpm)}`;
+  for (let i = 1; i < snapshots.length; i++) line += ` L ${xS(snapshots[i].t)} ${yS(snapshots[i].kpm)}`;
+  out += `<path d="${line}" stroke="#1F1B16" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
+  out += `<text x="${PADL}" y="${H - 4}" text-anchor="start" fill="#B0A084" font-size="11" font-family="JetBrains Mono">0s</text>`;
+  out += `<text x="${W - PADR}" y="${H - 4}" text-anchor="end" fill="#B0A084" font-size="11" font-family="JetBrains Mono">${maxT.toFixed(1)}s</text>`;
+  svg.innerHTML = out;
+}
+</script>
+</body>
+</html>
